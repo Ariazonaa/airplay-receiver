@@ -87,8 +87,8 @@ Ein Vergleich Bild-zu-Bild mit Stoppuhr gegen LonelyScreen steht noch aus.
 ## Bauen
 
 1. MSYS2 installieren (`winget install MSYS2.MSYS2`), dann in der MSYS2-Shell:
-   `pacman -S --needed git mingw-w64-ucrt-x86_64-{toolchain,rust,clang,pkgconf,openssl,libplist,ffmpeg,sdl3}`
-   (das MSYS2-Paket `ffmpeg` brauchen nur die Tests als Kommandozeilenwerkzeug; das Programm linkt einen eigenen FFmpeg-Build).
+   `pacman -S --needed git mingw-w64-ucrt-x86_64-{toolchain,rust,clang,pkgconf,openssl,libplist,ffmpeg,curl,sdl3}`
+   (die MSYS2-Pakete `ffmpeg` und `curl`, ohne das es nicht startet, brauchen nur die Tests als Kommandozeilenwerkzeug; das Programm linkt einen eigenen FFmpeg-Build).
 2. Vor dem ersten Bauen einmal FFmpeg bauen (FFmpeg 9.1 nur mit den benutzten Komponenten, statisch, nach `build/ffmpeg-9.1`; dauert einige Minuten):
    `pacman -S --needed make diffutils mingw-w64-ucrt-x86_64-nasm`, dann aus PowerShell im Projektordner
    `C:\msys64\msys2_shell.cmd -ucrt64 -defterm -no-start -here -c "scripts/build-ffmpeg.sh"`.

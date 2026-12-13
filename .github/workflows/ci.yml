@@ -23,6 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # The ffmpeg package (used by the tests) needs libcurl-4.dll but does not
+      # declare it; without the curl package ffmpeg.exe does not start.
       - uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
@@ -41,6 +43,7 @@ jobs:
             mingw-w64-ucrt-x86_64-openssl
             mingw-w64-ucrt-x86_64-libplist
             mingw-w64-ucrt-x86_64-ffmpeg
+            mingw-w64-ucrt-x86_64-curl
             mingw-w64-ucrt-x86_64-sdl3
             mingw-w64-ucrt-x86_64-nasm
 
