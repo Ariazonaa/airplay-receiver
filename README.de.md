@@ -108,7 +108,7 @@ Zur Fehlersuche ohne Fenster gibt es `airplay-probe.exe` im Programmordner (kün
 
 ## Mitmachen
 
-Issues und Pull Requests sind erwünscht und werden in der Regel innerhalb von 3 Tagen bearbeitet – siehe [CONTRIBUTING.md](CONTRIBUTING.md).
+Issues und Pull Requests sind erwünscht und werden in der Regel innerhalb von 3 Tagen bearbeitet – siehe [CONTRIBUTING.md](CONTRIBUTING.md). Wer KI benutzt, findet die Regeln in [AI_POLICY.md](AI_POLICY.md) (Englisch).
 
 ## Hinweis
 

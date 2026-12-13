@@ -108,7 +108,7 @@ For troubleshooting without a window there is `airplay-probe.exe` in the program
 
 ## Contributing
 
-Issues and pull requests are welcome and are usually answered within 3 days – see [CONTRIBUTING.md](CONTRIBUTING.md).
+Issues and pull requests are welcome and are usually answered within 3 days – see [CONTRIBUTING.md](CONTRIBUTING.md). If you use AI, see [AI_POLICY.md](AI_POLICY.md).
 
 ## Disclaimer
 
