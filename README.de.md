@@ -1,61 +1,88 @@
-# AirPlay-Empfänger
+# AirPlay-Empfänger für Windows
 
-Eigener AirPlay-Empfänger für Windows: iPhone und iPad spiegeln Bildschirm und Ton auf den PC – mit möglichst wenig Verzögerung.
+Zeigt den Bildschirm von iPhone oder iPad mit Ton auf dem Windows-PC. Kostenlos, auf dem Handy ist keine App nötig.
+
+**[Download für Windows 10 und 11](https://github.com/Ariazonaa/airplay-receiver/releases/latest)** · [English](README.md)
 
 [![CI](https://github.com/Ariazonaa/airplay-receiver/actions/workflows/ci.yml/badge.svg)](https://github.com/Ariazonaa/airplay-receiver/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Ariazonaa/airplay-receiver)](https://github.com/Ariazonaa/airplay-receiver/releases/latest)
 [![Lizenz: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
-![Plattform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4.svg)
 
 <p align="center">
   <img src="docs/images/mirroring-browser.png" alt="Ein iPhone spiegelt einen Webbrowser in das Fenster des AirPlay-Empfängers" width="260">
   <img src="docs/images/mirroring-nas.png" alt="Ein iPhone spiegelt eine NAS-App in das Fenster des AirPlay-Empfängers" width="260">
   <img src="docs/images/mirroring-control-center.png" alt="Ein iPhone spiegelt sein Kontrollzentrum in das Fenster des AirPlay-Empfängers" width="260">
 </p>
-<p align="center"><sub>Echtes iPhone, gespiegelt ins Empfängerfenster (Fenster auf Handyformat gezogen, ohne Ränder).</sub></p>
+<p align="center"><sub>Ein echtes iPhone, auf den PC gespiegelt. Das Fenster ist auf Handyformat gezogen und hat keine Ränder.</sub></p>
 
-*English version: [README.md](README.md)*
+## So geht's
 
-## Funktionen
+1. `airplay-receiver-...-setup.exe` aus dem [neuesten Release](https://github.com/Ariazonaa/airplay-receiver/releases/latest) laden und ausführen.
+2. **AirPlay Receiver** über das Startmenü starten.
+3. Auf dem iPhone oder iPad das Kontrollzentrum öffnen, auf **Bildschirmsynchronisierung** tippen und den Namen des PCs
+   auswählen.
 
-- Bild über die Grafikkarte dekodiert (D3D11VA) und direkt angezeigt
-- Ton (AAC-ELD) in eigenem Thread, läuft auch beim Verschieben des Fensters weiter
-- Zwei Modi: **Niedrige Latenz** und **Flüssig**
-- Screenshot (PNG) und Aufnahme (MP4 mit Ton)
-- Optionale Statistik-Einblendung (**Statistik anzeigen** in den Einstellungen)
-- Kein Apple Bonjour/iTunes nötig – Ankündigung über die in Windows eingebaute DNS-SD-Funktion
-- Oberfläche auf Deutsch oder Englisch (richtet sich nach der Windows-Anzeigesprache, in den Einstellungen änderbar)
+Handy und PC müssen im selben Netzwerk sein.
 
-## Download & Benutzen
+Beim ersten Start meldet Windows „Der Computer wurde durch Windows geschützt“, weil das Setup nicht signiert ist. Auf
+**Weitere Informationen** und dann auf **Trotzdem ausführen** klicken.
 
-1. **Empfohlen – Installer:** `airplay-receiver-<tag>-setup.exe` von der [Releases-Seite](https://github.com/Ariazonaa/airplay-receiver/releases) laden und ausführen. Er installiert nach `C:\Program Files\AirPlay Receiver`, legt einen Startmenü-Eintrag an (optional ein Desktop-Symbol) und erstellt die Firewall-Regel (nur lokales Subnetz, nur diese `.exe`), Schritt 2 entfällt also. Das Setup ist nicht signiert, daher zeigt Windows SmartScreen „Der Computer wurde durch Windows geschützt“: auf **Weitere Informationen** → **Trotzdem ausführen** klicken. Deinstallieren über Windows-Einstellungen → Apps; dabei wird auch die Firewall-Regel entfernt, die Einstellungen in `%APPDATA%\airplay` und die Logs in `%LOCALAPPDATA%\airplay` bleiben erhalten.
-   **Alternative – portabel:** `airplay-receiver-<tag>-windows-x64.zip` laden, entpacken und `airplay.exe` starten. (Oder selbst bauen, siehe [Bauen](#bauen).)
-2. Nur bei der portablen ZIP: Beim ersten Start unten im Fenster auf **„Firewall-Regel anlegen“** klicken und die Windows-Abfrage bestätigen. Die Regel gilt nur für Geräte im eigenen Netz (lokales Subnetz) und nur für diese `.exe` – wird das Programm an einen anderen Ort verschoben, einmal erneut anlegen.
-3. Auf dem iPhone/iPad: Kontrollzentrum → **Bildschirmsynchronisierung** → Name des PCs.
+**Ohne Installation:** stattdessen die ZIP laden, entpacken und `airplay.exe` starten. Einmal unten im Fenster auf
+**Firewall-Regel anlegen** klicken und die Windows-Abfrage bestätigen.
 
-**Mullvad/VPN:** Mit aktivem Mullvad muss „Lokales Netzwerk teilen“ eingeschaltet sein, sonst erreicht das iPhone den PC nicht.
+## Was es kann
+
+- Bildschirm von iPhone und iPad mit Ton spiegeln
+- Screenshots (PNG) und Aufnahmen mit Ton (MP4) machen
+- Vollbild, oder immer im Vordergrund bleiben
+- Das Bild auf der Grafikkarte dekodieren
+- Niedrige Latenz für Spiele oder ein flüssiger Modus für Videos
+- Läuft ohne iTunes und ohne Apple Bonjour
+- Oberfläche auf Deutsch und Englisch
+
+## Wenn es nicht klappt
+
+**Der PC taucht auf dem iPhone nicht auf**
+
+- Sind beide im selben Netzwerk? Ein Gäste-WLAN blockiert oft Verbindungen zwischen Geräten.
+- Mit einem VPN auf dem PC den Zugriff auf das lokale Netzwerk erlauben. Bei Mullvad heißt das „Lokales Netzwerk teilen“.
+- Bei der ZIP-Version gilt die Firewall-Regel nur für einen Ort. Nach dem Verschieben des Ordners neu anlegen.
+
+**Das Bild bleibt schwarz**
+
+Netflix, Disney+, Apple TV+ und ähnliche Apps sind kopiergeschützt und zeigen meist nur Schwarz. Das lässt sich nicht
+ändern.
+
+**„Port 7000 ist belegt“**
+
+Der Empfänger oder ein anderes AirPlay-Programm läuft schon. Dieses zuerst beenden.
+
+Hilft das alles nicht, bitte [ein Issue öffnen](https://github.com/Ariazonaa/airplay-receiver/issues) und das Log aus
+`%LOCALAPPDATA%\airplay\logs\airplay.log` anhängen. Private Angaben vorher entfernen.
+
+## Bedienung
 
 ![Der Wartebildschirm mit Empfängername und Adresse des PCs](docs/images/de-idle.png)
 
-### Tasten
-
 | Taste | Wirkung |
 |---|---|
-| F11 | Vollbild an/aus |
+| F11 | Vollbild an und aus |
 | Esc | Vollbild verlassen |
-| Strg+T | Immer im Vordergrund an/aus |
+| Strg+T | Immer im Vordergrund an und aus |
 | F9 | Screenshot |
-| F10 | Aufnahme starten/stoppen |
+| F10 | Aufnahme starten und stoppen |
 
-### Modi
-
-- **Niedrige Latenz** (Standard): Jedes Bild wird sofort gezeigt, der Ton hält ~60 ms Puffer und wird weich (±2 % Tempo) nachgeregelt. Für Spiele und Bedienen.
-- **Flüssig**: Bild und Ton laufen nach Zeitstempeln synchron. Die eingestellte Verzögerung (100–500 ms, Standard 200 ms) gilt ab Ankunft am PC; der Vorlauf, den iOS selbst einplant (gemessen ~180 ms Ton, ~100 ms Bild), wird automatisch berücksichtigt. Für Videos.
-
-Umschalten über **Einstellungen** (Knopf oben rechts, erscheint bei Mausbewegung). Dort lässt sich auch die Sprache wählen: *Automatisch (Windows)*, *Deutsch* oder *English*.
+Der Knopf **Einstellungen** ist oben rechts und erscheint, wenn du die Maus bewegst. Dort lassen sich Modus, Sprache,
+Ordner und Name des Empfängers ändern und die Statistik einblenden.
 
 ![Die Einstellungen](docs/images/de-settings.png)
 
-Während einer Aufnahme erscheint oben links eine rote **REC**-Anzeige mit der Laufzeit.
+### Modi
+
+- **Niedrige Latenz** (Standard): Jedes Bild wird sofort gezeigt, der Ton hat etwa 60 ms Puffer. Für Spiele und zum
+  Bedienen.
+- **Flüssig**: Bild und Ton laufen synchron, mit einer einstellbaren Verzögerung von 100 bis 500 ms (Standard 200 ms). Für
+  Videos.
 
 ### Speicherorte
 
@@ -68,7 +95,6 @@ Die Ordner sind in den Einstellungen änderbar.
 
 ### Bekannte Grenzen
 
-- Netflix, Disney+, Apple TV+ u. Ä. zeigen wegen Kopierschutz meist nur Schwarz.
 - Ein Gerät zur Zeit; ein neu verbundenes Gerät übernimmt.
 - Mac als Quelle, reiner Audio-Empfang (PC als Lautsprecher) und URL-Casting werden nicht unterstützt.
 - Hochkant schickt das iPhone nur 498×1080, weil es in den gemeldeten 1080p-Rahmen skaliert.
@@ -81,8 +107,6 @@ Gemessen im Log (iPhone19,7, Ethernet, 2026-11-20):
 |---|---|---|
 | Niedrige Latenz | 53–81 ms | sofort bei Ankunft |
 | Flüssig (200 ms) | 187–205 ms | synchron zum Ton |
-
-Ein Vergleich Bild-zu-Bild mit Stoppuhr gegen LonelyScreen steht noch aus.
 
 ## Bauen
 
@@ -108,7 +132,7 @@ Zur Fehlersuche ohne Fenster gibt es `airplay-probe.exe` im Programmordner (kün
 
 ## Mitmachen
 
-Issues und Pull Requests sind erwünscht und werden in der Regel innerhalb von 3 Tagen bearbeitet – siehe [CONTRIBUTING.md](CONTRIBUTING.md). Wer KI benutzt, findet die Regeln in [AI_POLICY.md](AI_POLICY.md) (Englisch).
+Issues und Pull Requests sind erwünscht und werden in der Regel innerhalb von 3 Tagen bearbeitet, siehe [CONTRIBUTING.md](CONTRIBUTING.md). Wer KI benutzt, findet die Regeln in [AI_POLICY.md](AI_POLICY.md) (Englisch).
 
 ## Hinweis
 

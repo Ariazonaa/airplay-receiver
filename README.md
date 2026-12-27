@@ -1,61 +1,85 @@
-# AirPlay Receiver
+# AirPlay Receiver for Windows
 
-A custom AirPlay receiver for Windows: iPhone and iPad mirror their screen and sound to the PC – with as little latency as possible.
+Show your iPhone or iPad screen on your Windows PC, with sound. Free, no app needed on the phone.
+
+**[Download for Windows 10 and 11](https://github.com/Ariazonaa/airplay-receiver/releases/latest)** · [Deutsch](README.de.md)
 
 [![CI](https://github.com/Ariazonaa/airplay-receiver/actions/workflows/ci.yml/badge.svg)](https://github.com/Ariazonaa/airplay-receiver/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Ariazonaa/airplay-receiver)](https://github.com/Ariazonaa/airplay-receiver/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
-![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4.svg)
 
 <p align="center">
   <img src="docs/images/mirroring-browser.png" alt="An iPhone mirroring a web browser into the AirPlay Receiver window" width="260">
   <img src="docs/images/mirroring-nas.png" alt="An iPhone mirroring a NAS app into the AirPlay Receiver window" width="260">
   <img src="docs/images/mirroring-control-center.png" alt="An iPhone mirroring its Control Center into the AirPlay Receiver window" width="260">
 </p>
-<p align="center"><sub>Real iPhone, mirrored into the receiver window (window sized to the phone, no borders).</sub></p>
+<p align="center"><sub>A real iPhone, mirrored to the PC. The window is sized to the phone and has no borders.</sub></p>
 
-*Deutsche Fassung: [README.de.md](README.de.md)*
+## Getting started
 
-## Features
+1. Download `airplay-receiver-...-setup.exe` from the [latest release](https://github.com/Ariazonaa/airplay-receiver/releases/latest) and run it.
+2. Start **AirPlay Receiver** from the Start menu.
+3. On the iPhone or iPad, open Control Center, tap **Screen Mirroring** and choose the name of your PC.
 
-- Video decoded on the GPU (D3D11VA) and shown directly
-- Audio (AAC-ELD) on its own thread, keeps playing while the window is moved
-- Two modes: **Low latency** and **Smooth**
-- Screenshot (PNG) and recording (MP4 with sound)
-- Optional statistics overlay (**Show statistics** in the settings)
-- No Apple Bonjour/iTunes needed – announced via the DNS-SD service built into Windows
-- User interface in German or English (follows the Windows display language, can be changed in the settings)
+The phone and the PC have to be in the same network.
 
-## Download & usage
+Windows shows "Windows protected your PC" on the first start because the setup is not signed. Click **More info** and
+then **Run anyway**.
 
-1. **Recommended – installer:** download `airplay-receiver-<tag>-setup.exe` from the [Releases page](https://github.com/Ariazonaa/airplay-receiver/releases) and run it. It installs to `C:\Program Files\AirPlay Receiver`, adds a Start menu entry (optional desktop icon) and creates the firewall rule (local subnet only, this `.exe` only), so step 2 is not needed. The setup is not code-signed, so Windows SmartScreen shows “Windows protected your PC”: click **More info** → **Run anyway**. Uninstall via Windows Settings → Apps; this also removes the firewall rule and keeps your settings in `%APPDATA%\airplay` and the logs in `%LOCALAPPDATA%\airplay`.
-   **Alternative – portable:** download `airplay-receiver-<tag>-windows-x64.zip`, extract it and start `airplay.exe`. (Or build it yourself, see [Building](#building).)
-2. Portable ZIP only: on first start click **“Add firewall rule”** at the bottom of the window and confirm the Windows prompt. The rule only allows devices on your own network (local subnet) and only this `.exe` – if you move the program, add it once more.
-3. On the iPhone/iPad: Control Center → **Screen Mirroring** → name of the PC.
+**Without installing:** download the ZIP instead, extract it and start `airplay.exe`. Click **Add firewall rule** at the
+bottom of the window once and confirm the Windows prompt.
 
-**Mullvad/VPN:** with Mullvad active, “Local network sharing” must be enabled, otherwise the iPhone cannot reach the PC.
+## What it can do
+
+- Mirror the screen of an iPhone or iPad with sound
+- Take screenshots (PNG) and record the screen with sound (MP4)
+- Run in fullscreen or stay on top of other windows
+- Decode the video on the graphics card
+- Switch between low latency for games and a smooth mode for videos
+- Work without iTunes or Apple Bonjour
+- German and English interface
+
+## If it doesn't work
+
+**The PC doesn't show up on the iPhone**
+
+- Check that both are in the same network. Guest Wi-Fi often blocks connections between devices.
+- With a VPN on the PC, allow local network access. In Mullvad the setting is called "Local network sharing".
+- With the ZIP version, the firewall rule belongs to one location. Add it again after moving the folder.
+
+**The picture stays black**
+
+Netflix, Disney+, Apple TV+ and similar apps are copy-protected and usually only show black. This can't be changed.
+
+**"Port 7000 is in use"**
+
+The receiver or another AirPlay program is already running. Close it first.
+
+If none of this helps, please [open an issue](https://github.com/Ariazonaa/airplay-receiver/issues) and attach the log from
+`%LOCALAPPDATA%\airplay\logs\airplay.log`. Take out anything private first.
+
+## Using it
 
 ![The waiting screen with the receiver name and the PC's address](docs/images/en-idle.png)
 
-### Keys
-
 | Key | Action |
 |---|---|
-| F11 | Toggle fullscreen |
+| F11 | Fullscreen on and off |
 | Esc | Leave fullscreen |
-| Ctrl+T | Toggle always on top |
+| Ctrl+T | Always on top on and off |
 | F9 | Screenshot |
-| F10 | Start/stop recording |
+| F10 | Start and stop recording |
 
-### Modes
-
-- **Low latency** (default): every frame is shown immediately; audio keeps a ~60 ms buffer and is adjusted gently (±2 % speed). For games and interaction.
-- **Smooth**: picture and sound play in sync by timestamp. The configured delay (100–500 ms, default 200 ms) counts from arrival at the PC; the lead that iOS plans in by itself (measured ~180 ms audio, ~100 ms video) is taken into account automatically. For videos.
-
-Switch in **Settings** (button at the top right, appears when the mouse moves). The language is set there too: *Automatic (Windows)*, *Deutsch* or *English*.
+The **Settings** button is at the top right and appears when you move the mouse. There you can change the mode, the
+language, the folders and the name of the receiver, and show statistics.
 
 ![The settings](docs/images/en-settings.png)
 
-While recording, a red **REC** indicator with the elapsed time is shown at the top left.
+### Modes
+
+- **Low latency** (default): every picture is shown at once and the sound has a buffer of about 60 ms. For games and for
+  using the phone.
+- **Smooth**: picture and sound run in sync with a delay you can set from 100 to 500 ms (default 200 ms). For videos.
 
 ### Where files go
 
@@ -68,7 +92,6 @@ The folders can be changed in the settings.
 
 ### Known limits
 
-- Netflix, Disney+, Apple TV+ and similar usually show only black because of copy protection.
 - One device at a time; a newly connected device takes over.
 - Mac as a source, audio-only receiving (PC as speaker) and URL casting are not supported.
 - In portrait the iPhone only sends 498×1080 because it scales into the announced 1080p frame.
@@ -81,8 +104,6 @@ Measured from the log (iPhone19,7, Ethernet, 2026-11-20):
 |---|---|---|
 | Low latency | 53–81 ms | immediately on arrival |
 | Smooth (200 ms) | 187–205 ms | in sync with audio |
-
-A glass-to-glass stopwatch comparison against LonelyScreen is still pending.
 
 ## Building
 
@@ -108,7 +129,7 @@ For troubleshooting without a window there is `airplay-probe.exe` in the program
 
 ## Contributing
 
-Issues and pull requests are welcome and are usually answered within 3 days – see [CONTRIBUTING.md](CONTRIBUTING.md). If you use AI, see [AI_POLICY.md](AI_POLICY.md).
+Issues and pull requests are welcome and are usually answered within 3 days, see [CONTRIBUTING.md](CONTRIBUTING.md). If you use AI, see [AI_POLICY.md](AI_POLICY.md).
 
 ## Disclaimer
 
