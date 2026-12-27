@@ -108,7 +108,7 @@ Measured from the log (iPhone19,7, Ethernet, 2026-11-20):
 ## Building
 
 1. Install MSYS2 (`winget install MSYS2.MSYS2`), then in the MSYS2 shell:
-   `pacman -S --needed git mingw-w64-ucrt-x86_64-{toolchain,rust,clang,pkgconf,openssl,libplist,ffmpeg,curl,sdl3}`
+   `pacman -S --needed git mingw-w64-ucrt-x86_64-{toolchain,libatomic,rust,clang,pkgconf,openssl,libplist,ffmpeg,curl,sdl3}`
    (the MSYS2 packages `ffmpeg` and `curl`, which it needs to start, are only used by the tests as a command-line tool; the program links its own FFmpeg build).
 2. Build FFmpeg once before the first build (FFmpeg 9.1 with only the components the program uses, static, into `build/ffmpeg-9.1`; takes a few minutes):
    `pacman -S --needed make diffutils mingw-w64-ucrt-x86_64-nasm`, then from PowerShell in the project folder
